@@ -86,7 +86,7 @@ export const getTicketTemplate = (data: {
     number: string
     service: string
     date: string
-    customerCode: string
+    // customerCode: string
     customerName: string
 }) => {
     return toPrinterBytes(

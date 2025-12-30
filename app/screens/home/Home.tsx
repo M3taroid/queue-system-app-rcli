@@ -102,10 +102,10 @@ const Home = () => {
     return (
         <View style={{flex: 1}}>
             <AppHeader
-                showBackIcon
-                title="Queue System"
-                LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
-                onLeftPress={() => setShowMenu(prev => !prev)}
+                showBackIcon={false}
+                title="MONAMA - ZELA"
+                //LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
+                //onLeftPress={() => setShowMenu(prev => !prev)}
             />
             <View style={styles.container}>
                 {renderView()}
@@ -122,17 +122,17 @@ const Home = () => {
                 }
             />
 
-            {showMenu ? <View style={{
-                height: 700,
-                width: "50%",
-                zIndex: 12,
-                position: "absolute",
-                left: 0,
-                top: 80,
-                backgroundColor: "white"
-            }}>
-                <HomeMulti/>
-            </View> : null}
+            {/*{showMenu ? <View style={{*/}
+            {/*    height: 700,*/}
+            {/*    width: "50%",*/}
+            {/*    zIndex: 12,*/}
+            {/*    position: "absolute",*/}
+            {/*    left: 0,*/}
+            {/*    top: 80,*/}
+            {/*    backgroundColor: "white"*/}
+            {/*}}>*/}
+            {/*    <HomeMulti/>*/}
+            {/*</View> : null}*/}
         </View>
     )
 }
