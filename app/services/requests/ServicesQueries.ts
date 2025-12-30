@@ -18,3 +18,9 @@ export const UseGetServiceDetail = (id: string, options?: GetQueryParams) => Use
     options: options,
     endpoint: endpoints.services,
 })
+
+export const UseGetOpenAppConfig = (options?: GetQueryParams) => UseGetQuery({
+    identifier: "OpenAppConfig",
+    options: options,
+    endpoint: endpoints.openServices,
+})

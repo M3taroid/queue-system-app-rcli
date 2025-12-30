@@ -123,18 +123,18 @@ export const getTicketTemplate = (data: {
 
 
 
-const connectToPrinter = async () => {
+const connectToPrinter = async (device_name: string) => {
     try {
         const pairedDevices = await BluetoothClassic.getBondedDevices();
-        const printerDevice = pairedDevices.find(d => d.name === DEVICE_NAME);
+        const printerDevice = pairedDevices.find(d => d.name === device_name);
         if (!printerDevice) {
-            Alert.alert("Printer not found. Ensure it is paired and Bluetooth is on.");
+            Alert.alert(`Printer not found. Ensure it is paired and Bluetooth is on. ${device_name}`);
             return null;
         }
 
         const connectedDevice = await printerDevice.connect();
         if (!connectedDevice) {
-            Alert.alert("Printer not connected.");
+            Alert.alert(`Printer not connected. ${device_name}`);
             return null;
         }
         return printerDevice;
@@ -154,8 +154,8 @@ const disconnectPrinter = async (device: BluetoothDevice) => {
     }
 };
 
-const printOnDevice = async (data: any) => {
-    const device = await connectToPrinter()
+const printOnDevice = async (device_name: string, data: any) => {
+    const device = await connectToPrinter(device_name)
 
     if (!device || !device.write || !(await device.isConnected())) {
         Alert.alert("Device is not connected or ready. Printing failed. Try again.");

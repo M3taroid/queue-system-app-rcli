@@ -18,10 +18,11 @@ import {ticketTypesKeys} from "../../constants";
 type Props = {
     ticketType: ItemType | null
     onFish?: () => void
+    printerName: string
 }
 
 const TicketForm = (props: Props) => {
-    const {ticketType, onFish} = props;
+    const {ticketType, onFish, printerName} = props;
     const colors = Colors["light"]
     const [todayServicesTickets, setTodayServicesTickets] = useState<TicketItemType[]>([])
     const [lastTicket, setLastTicket] = useState<TicketItemType | null>(null)
@@ -84,7 +85,7 @@ const TicketForm = (props: Props) => {
                         {
                             text: "OK",
                             onPress: async () => {
-                                await AppPrinter.printOnDevice(template)
+                                await AppPrinter.printOnDevice(printerName, template)
                                 if (onFish) onFish()
                             },
                             style: "default"
