@@ -113,6 +113,8 @@ const Home = () => {
     }
 
 
+    console.log("printerName?.responseData?.data?", printerName?.responseData?.data)
+
     return (
         <View style={{flex: 1}}>
             <AppHeader

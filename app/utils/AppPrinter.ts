@@ -128,18 +128,18 @@ const connectToPrinter = async (device_name: string) => {
         const pairedDevices = await BluetoothClassic.getBondedDevices();
         const printerDevice = pairedDevices.find(d => d.name === device_name);
         if (!printerDevice) {
-            Alert.alert(`Printer not found. Ensure it is paired and Bluetooth is on. ${device_name}`);
+            Alert.alert("Message", `Printer not found. Ensure it is paired and Bluetooth is on. ${device_name}`);
             return null;
         }
 
         const connectedDevice = await printerDevice.connect();
         if (!connectedDevice) {
-            Alert.alert(`Printer not connected. ${device_name}`);
+            Alert.alert("Message", `Printer not connected. ${device_name}`);
             return null;
         }
         return printerDevice;
     } catch (error: any) {
-        Alert.alert("Connection failed:", error);
+        Alert.alert("Message", `Connection failed: ${error}`);
     }
 };
 
@@ -147,9 +147,9 @@ const disconnectPrinter = async (device: BluetoothDevice) => {
     if (device) {
         try {
             await device.disconnect();
-            Alert.alert("Disconnected from the printer.");
+            Alert.alert("Message", "Disconnected from the printer.");
         } catch (error: any) {
-            Alert.alert("Disconnection failed:", error);
+            Alert.alert( "Message",`Disconnection failed: ${error}`);
         }
     }
 };
@@ -158,7 +158,7 @@ const printOnDevice = async (device_name: string, data: any) => {
     const device = await connectToPrinter(device_name)
 
     if (!device || !device.write || !(await device.isConnected())) {
-        Alert.alert("Device is not connected or ready. Printing failed. Try again.");
+        Alert.alert("Message",`Device is not connected or ready. Printing failed. Try again. ${device_name}`);
         return;
     }
 
