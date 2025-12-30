@@ -2,7 +2,7 @@ import {TextEncoder} from "@kayahr/text-encoding";
 import BluetoothClassic, {BluetoothDevice} from "react-native-bluetooth-classic";
 import {Alert} from "react-native";
 
-export const DEVICE_NAME = "IposPrinter";
+export const DEVICE_NAME = "PT210_922A";
 // ESC/POS Commands (common examples)
 const ESC = 27; // Escape character
 const GS = 29;  // Group Separator
@@ -60,7 +60,7 @@ export const simpleTemplate = (data: {
     return toPrinterBytes(
         POS.ALIGN_CENTER,
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
-        "B.D.G\n",
+        "MONAMA\n",
         POS.NORMAL_FONT,
         "JETON D'ARRIVEE\n\n",
         "------------------------------\n",
@@ -92,27 +92,29 @@ export const getTicketTemplate = (data: {
     return toPrinterBytes(
         POS.ALIGN_CENTER,
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
-        "B.D.G\n",
+        "MONAMA\n",
         POS.NORMAL_FONT,
-        "JETON D'ARRIVEE\n\n",
+        "JETON D'ARRIVEE\n",
         "------------------------------\n",
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
         data.number,
         "\n",
+        POS.ALIGN_CENTER,
         data.service,
+        POS.ALIGN_CENTER,
         POS.NORMAL_FONT,
         POS.ALIGN_LEFT,
+        "\n\n",
         "------------------------------\n",
-        POS.BOLD_ON,
-        "CODE: " + data.customerCode + "\n",
-        POS.BOLD_OFF,
+        // POS.BOLD_ON,
+        // "CODE: " + data.customerCode + "\n",
+        // POS.BOLD_OFF,
         "NOM: " + data.customerName + "\n",
         "DATE: " + data.date + "\n",
         "------------------------------\n\n",
         POS.ALIGN_CENTER,
         "Ceci n'est pas\n",
         "un recu de paiement! Merci\n",
-        "\n\n\n\n\n\n",
         "\n\n\n\n",
         POS.PAPER_CUT,
     )
@@ -136,7 +138,7 @@ const connectToPrinter = async () => {
         }
         return printerDevice;
     } catch (error: any) {
-        console.error("Connection failed:", error);
+        Alert.alert("Connection failed:", error);
     }
 };
 
@@ -146,7 +148,7 @@ const disconnectPrinter = async (device: BluetoothDevice) => {
             await device.disconnect();
             Alert.alert("Disconnected from the printer.");
         } catch (error: any) {
-            console.error("Disconnection failed:", error);
+            Alert.alert("Disconnection failed:", error);
         }
     }
 };
@@ -166,7 +168,7 @@ const printOnDevice = async (data: any) => {
             Alert.alert("Printing failed.");
         }
     } catch (error: any) {
-        console.error("Printing failed:", error);
+        Alert.alert("Printing failed:", error);
     }
 };
 
