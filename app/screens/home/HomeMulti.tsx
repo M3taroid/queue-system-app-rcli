@@ -41,7 +41,7 @@ const HomeMulti = () => {
 
     const renderItem = (item: any, index: number) => {
         return (
-            <View style={{flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10}}>
+            <View style={{flexDirection: "row", gap: 10}}>
                 <TouchableOpacity
                     style={[styles.itemContainer, {backgroundColor: itemBgs[index]}]}
                     onPress={() => ItemPress(item)}

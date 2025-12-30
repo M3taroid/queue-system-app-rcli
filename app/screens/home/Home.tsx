@@ -123,7 +123,7 @@ const Home = () => {
             />
 
             {showMenu ? <View style={{
-                height: 1000,
+                height: 700,
                 width: "50%",
                 zIndex: 12,
                 position: "absolute",

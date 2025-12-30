@@ -46,7 +46,7 @@ export function toPrinterBytes(...args: (string | number[])[]): Uint8Array {
 export function getMultiTicketsTemplate(data: any, count: number = 2): Uint8Array {
     const allBytes: number[] = [];
     for (let i = 0; i < count; i++) {
-        const ticketBytes = simpleTemplate({...data, number: data.firstTicketNumber + i});
+        const ticketBytes = simpleTemplate({...data, number: `${parseInt(data.firstTicketNumber) + i}`});
         allBytes.push(...ticketBytes);
     }
     return new Uint8Array(allBytes);
@@ -66,7 +66,10 @@ export const simpleTemplate = (data: {
         "------------------------------\n",
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
         data.number,
+        "\n",
         data.service,
+        POS.NORMAL_FONT,
+        POS.ALIGN_LEFT,
         "------------------------------\n",
         "DATE: " + data.date + "\n",
         "------------------------------\n\n",
@@ -74,6 +77,7 @@ export const simpleTemplate = (data: {
         "Ceci n'est pas\n",
         "un recu de paiement! Merci\n",
         "\n\n\n\n\n\n",
+        "\n\n\n\n",
         POS.PAPER_CUT,
     )
 }
@@ -94,7 +98,10 @@ export const getTicketTemplate = (data: {
         "------------------------------\n",
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
         data.number,
+        "\n",
         data.service,
+        POS.NORMAL_FONT,
+        POS.ALIGN_LEFT,
         "------------------------------\n",
         POS.BOLD_ON,
         "CODE: " + data.customerCode + "\n",
