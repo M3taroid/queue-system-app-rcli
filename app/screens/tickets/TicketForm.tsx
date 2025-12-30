@@ -71,6 +71,7 @@ const TicketForm = (props: Props) => {
 
     useEffect(() => {
         if (addResult) {
+            console.log("addResult", addResult)
             if (addResult?.responseData?.error === false) {
                 const template = AppPrinter.getTicketTemplate({
                     date: ticketData?.datetime,
@@ -90,6 +91,8 @@ const TicketForm = (props: Props) => {
                         }
                     ]
                 )
+            }else{
+                Alert.alert("Message", addResult?.message)
             }
         }
     }, [addResult]);
