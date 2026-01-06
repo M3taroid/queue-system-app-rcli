@@ -2,7 +2,7 @@ import {TextEncoder} from "@kayahr/text-encoding";
 import BluetoothClassic, {BluetoothDevice} from "react-native-bluetooth-classic";
 import {Alert} from "react-native";
 
-export const DEVICE_NAME = "IposPrinter";
+export const DEVICE_NAME = "PT210_922A";
 // ESC/POS Commands (common examples)
 const ESC = 27; // Escape character
 const GS = 29;  // Group Separator
@@ -60,7 +60,7 @@ export const simpleTemplate = (data: {
     return toPrinterBytes(
         POS.ALIGN_CENTER,
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
-        "B.D.G\n",
+        "MONAMA\n",
         POS.NORMAL_FONT,
         "JETON D'ARRIVEE\n\n",
         "------------------------------\n",
@@ -86,33 +86,36 @@ export const getTicketTemplate = (data: {
     number: string
     service: string
     date: string
-    customerCode: string
+    // customerCode: string
     customerName: string
 }) => {
     return toPrinterBytes(
         POS.ALIGN_CENTER,
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
-        "B.D.G\n",
+        "MONAMA\n",
         POS.NORMAL_FONT,
-        "JETON D'ARRIVEE\n\n",
+        "JETON D'ARRIVEE\n",
         "------------------------------\n",
         POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
         data.number,
         "\n",
+        POS.DOUBLE_HEIGHT_DOUBLE_WIDTH,
+        POS.ALIGN_CENTER,
         data.service,
+        "\n",
+        POS.ALIGN_CENTER,
         POS.NORMAL_FONT,
         POS.ALIGN_LEFT,
         "------------------------------\n",
-        POS.BOLD_ON,
-        "CODE: " + data.customerCode + "\n",
-        POS.BOLD_OFF,
+        // POS.BOLD_ON,
+        // "CODE: " + data.customerCode + "\n",
+        // POS.BOLD_OFF,
         "NOM: " + data.customerName + "\n",
         "DATE: " + data.date + "\n",
         "------------------------------\n\n",
         POS.ALIGN_CENTER,
         "Ceci n'est pas\n",
         "un recu de paiement! Merci\n",
-        "\n\n\n\n\n\n",
         "\n\n\n\n",
         POS.PAPER_CUT,
     )
@@ -120,23 +123,23 @@ export const getTicketTemplate = (data: {
 
 
 
-const connectToPrinter = async () => {
+const connectToPrinter = async (device_name: string) => {
     try {
         const pairedDevices = await BluetoothClassic.getBondedDevices();
-        const printerDevice = pairedDevices.find(d => d.name === DEVICE_NAME);
+        const printerDevice = pairedDevices.find(d => d.name === device_name);
         if (!printerDevice) {
-            Alert.alert("Printer not found. Ensure it is paired and Bluetooth is on.");
+            Alert.alert("Message", `Printer not found. Ensure it is paired and Bluetooth is on. ${device_name}`);
             return null;
         }
 
         const connectedDevice = await printerDevice.connect();
         if (!connectedDevice) {
-            Alert.alert("Printer not connected.");
+            Alert.alert("Message", `Printer not connected. ${device_name}`);
             return null;
         }
         return printerDevice;
     } catch (error: any) {
-        console.error("Connection failed:", error);
+        Alert.alert("Message", `Connection failed: ${error}`);
     }
 };
 
@@ -144,18 +147,18 @@ const disconnectPrinter = async (device: BluetoothDevice) => {
     if (device) {
         try {
             await device.disconnect();
-            Alert.alert("Disconnected from the printer.");
+            Alert.alert("Message", "Disconnected from the printer.");
         } catch (error: any) {
-            console.error("Disconnection failed:", error);
+            Alert.alert( "Message",`Disconnection failed: ${error}`);
         }
     }
 };
 
-const printOnDevice = async (data: any) => {
-    const device = await connectToPrinter()
+const printOnDevice = async (device_name: string, data: any) => {
+    const device = await connectToPrinter(device_name)
 
     if (!device || !device.write || !(await device.isConnected())) {
-        Alert.alert("Device is not connected or ready. Printing failed. Try again.");
+        Alert.alert("Message",`Device is not connected or ready. Printing failed. Try again. ${device_name}`);
         return;
     }
 
@@ -166,7 +169,7 @@ const printOnDevice = async (data: any) => {
             Alert.alert("Printing failed.");
         }
     } catch (error: any) {
-        console.error("Printing failed:", error);
+        Alert.alert("Printing failed:", error);
     }
 };
 

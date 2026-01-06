@@ -6,7 +6,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import {UseGetOpenServices} from "../../services";
+import {UseGetOpenAppConfig, UseGetOpenServices} from "../../services";
 import {useEffect, useState} from "react";
 import {AppPermissions} from "../../utils";
 import {AppHeader, AppModal, AppText, ErrorState} from "../../components";
@@ -31,6 +31,12 @@ const Home = () => {
         data: services,
         refetch: reGetServices,
     } = UseGetOpenServices()
+
+    const {
+        isPending: isGettingPrinterName,
+        data: printerName,
+        refetch: reGetPrinterName,
+    } = UseGetOpenAppConfig({key: "printer_name"})
 
     useEffect(() => {
         const subscribe = async () => await AppPermissions.requestBluetoothPermissions();
@@ -63,7 +69,7 @@ const Home = () => {
     }
 
     const renderView = () => {
-        if (isGettingServices) return <ActivityIndicator size="large"/>
+        if (isGettingServices || isGettingPrinterName) return <ActivityIndicator size="large"/>
         if (services?.responseData?.data?.length) {
             return (
                 <View style={{width: "100%"}}>
@@ -88,24 +94,34 @@ const Home = () => {
                         showsVerticalScrollIndicator={false}
                         refreshControl={
                             <RefreshControl
-                                refreshing={isGettingServices}
-                                onRefresh={reGetServices}
+                                refreshing={isGettingServices || isGettingPrinterName}
+                                onRefresh={async () => {
+                                    await reGetServices()
+                                    await reGetPrinterName()
+                                }}
                             />
                         }
                     />
                 </View>
             )
-        } else return <ErrorState message="Error" onReload={reGetServices}/>
+        } else return <ErrorState
+            message="Error"
+            onReload={async () => {
+                await reGetServices()
+                await reGetPrinterName()
+            }}/>
     }
 
+
+    console.log("printerName?.responseData?.data?", printerName?.responseData?.data)
 
     return (
         <View style={{flex: 1}}>
             <AppHeader
-                showBackIcon
-                title="Queue System"
-                LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
-                onLeftPress={() => setShowMenu(prev => !prev)}
+                showBackIcon={false}
+                title="MONAMA - ZELA"
+                //LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
+                //onLeftPress={() => setShowMenu(prev => !prev)}
             />
             <View style={styles.container}>
                 {renderView()}
@@ -116,23 +132,26 @@ const Home = () => {
                 visible={modalVisible}
                 onClose={() => setModalVisible(false)}
                 children={
-                   <>
-                       <TicketForm onFish={() => setModalVisible(false)} ticketType={selectedItem}/>
-                   </>
+                    <>
+                        <TicketForm
+                            printerName={printerName?.responseData?.data?.value || ""}
+                            onFish={() => setModalVisible(false)}
+                            ticketType={selectedItem}/>
+                    </>
                 }
             />
 
-            {showMenu ? <View style={{
-                height: 700,
-                width: "50%",
-                zIndex: 12,
-                position: "absolute",
-                left: 0,
-                top: 80,
-                backgroundColor: "white"
-            }}>
-                <HomeMulti/>
-            </View> : null}
+            {/*{showMenu ? <View style={{*/}
+            {/*    height: 700,*/}
+            {/*    width: "50%",*/}
+            {/*    zIndex: 12,*/}
+            {/*    position: "absolute",*/}
+            {/*    left: 0,*/}
+            {/*    top: 80,*/}
+            {/*    backgroundColor: "white"*/}
+            {/*}}>*/}
+            {/*    <HomeMulti/>*/}
+            {/*</View> : null}*/}
         </View>
     )
 }

@@ -3,13 +3,13 @@ import { initializeApp } from "firebase/app";
 import {getFirestore, collection} from "firebase/firestore";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAxYuzc9CXsylJ3Crmx3JSjwOn34X7bwmA",
-    authDomain: "bdg-queue.firebaseapp.com",
-    projectId: "bdg-queue",
-    storageBucket: "bdg-queue.firebasestorage.app",
-    messagingSenderId: "713619359676",
-    appId: "1:713619359676:web:64b7ecd92d625333c38db9",
-    measurementId: "G-R8VM8MGTRJ"
+    apiKey: "AIzaSyCd1RnPb8fn1ykqBo7Ic5lHQdZWOFpi9aI",
+    authDomain: "monama-zela.firebaseapp.com",
+    projectId: "monama-zela",
+    storageBucket: "monama-zela.firebasestorage.app",
+    messagingSenderId: "206168500040",
+    appId: "1:206168500040:web:8d798e2c2705ac0957f57d",
+    measurementId: "G-VWB24K0TS9"
 };
 
 const app = initializeApp(firebaseConfig);

@@ -2,9 +2,9 @@ export {default as endpoints} from './endpoints'
 export {default as Colors} from './Colors'
 
 export const AppKeys = {
-    auth: "khjgafksvcxlskecoep",
-    authToken: "sljzhgdushgsduylgsadhfgadie",
-    theme: "ajkrdouygczahjvcsdhc"
+    auth: "khjgahgldfalbcoihdfksvcxlskecoep",
+    authToken: "sljzhgdzljzhdfosjnczxlushgsduylgsadhfgadie",
+    theme: "ajkrdosakjrewpainxuygczahjvcsdhc"
 }
 
 export const cacheTime = {
