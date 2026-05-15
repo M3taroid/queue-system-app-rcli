@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.queuesystemapp",
+  "applicationId": "com.usinequeuesystem.bdg",
   "variantName": "release",
   "elements": [
     {
