@@ -1,5 +1,5 @@
 # OSX
-#
+# npx react-native-rename "Queue System Usine" -b com.usinequeuesystem.bdg
 .DS_Store
 
 # Xcode

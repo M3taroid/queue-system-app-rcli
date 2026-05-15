@@ -65,6 +65,8 @@ export const simpleTemplate = (data: {
   number: string;
   service: string;
   date: string;
+  customerCode: string;
+  customerName: string;
 }) => {
   return toPrinterBytes(
     POS.ALIGN_CENTER,
@@ -80,6 +82,9 @@ export const simpleTemplate = (data: {
     POS.NORMAL_FONT,
     POS.ALIGN_LEFT,
     '------------------------------\n',
+    POS.BOLD_ON,
+    'CODE: ' + data.customerCode + '\n',
+    POS.BOLD_OFF,
     'DATE: ' + data.date + '\n',
     '------------------------------\n\n',
     POS.ALIGN_CENTER,
@@ -90,6 +95,7 @@ export const simpleTemplate = (data: {
     POS.PAPER_CUT,
   );
 };
+
 
 export const getTicketTemplate = (data: {
   number: string;
@@ -112,6 +118,10 @@ export const getTicketTemplate = (data: {
     POS.NORMAL_FONT,
     POS.ALIGN_LEFT,
     '------------------------------\n',
+    POS.BOLD_ON,
+    'CODE: ' + data.customerCode + '\n',
+    POS.BOLD_OFF,
+    'NOM: ' + data.customerName + '\n',
     'DATE: ' + data.date + '\n',
     '------------------------------\n\n',
     POS.ALIGN_CENTER,
@@ -122,6 +132,7 @@ export const getTicketTemplate = (data: {
     POS.PAPER_CUT,
   );
 };
+
 
 const connectToPrinter = async () => {
 
