@@ -3,6 +3,7 @@ import BluetoothClassic, {
   BluetoothDevice,
 } from 'react-native-bluetooth-classic';
 import { Alert } from 'react-native';
+import appStorage from './AppStorage.ts';
 
 export const DEVICE_NAME = 'PT210_922A';
 // ESC/POS Commands (common examples)
@@ -122,7 +123,11 @@ export const getTicketTemplate = (data: {
   );
 };
 
-const connectToPrinter = async (device_name: string) => {
+const connectToPrinter = async () => {
+
+  const device_name = await appStorage.getStringItem('printer_name');
+  console.log('device_name >>>>', device_name);
+
   try {
     const pairedDevices = await BluetoothClassic.getBondedDevices();
     const printerDevice = pairedDevices.find(d => d.name === device_name);

@@ -1,4 +1,4 @@
-package com.queuesystemapp
+package com.usinequeuesystem.bdg
 
 import android.app.Application
 import com.facebook.react.PackageList

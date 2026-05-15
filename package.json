@@ -1,5 +1,5 @@
 {
-  "name": "QueueSystemApp",
+  "name": "queuesystemusine",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -48,7 +48,7 @@
     "jest": "^29.6.3",
     "prettier": "2.8.8",
     "react-test-renderer": "19.1.0",
-    "reactotron-react-native": "^5.1.16",
+    "reactotron-react-native": "^5.1.18",
     "typescript": "^5.8.3"
   },
   "engines": {
