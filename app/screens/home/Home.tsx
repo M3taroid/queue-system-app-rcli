@@ -17,9 +17,19 @@ import {Colors} from "../../constants";
 import HomeMulti from "./HomeMulti.tsx";
 
 const itemBgs = [
-    "#134e4a",
-    "#312e81",
-]
+  '#134e4a',
+  '#312e81',
+  '#63145f',
+  '#17061c',
+  '#674911',
+  '#a60f32',
+  '#134e4a',
+  '#312e81',
+  '#63145f',
+  '#17061c',
+  '#674911',
+  '#a60f32',
+];
 
 const Home = () => {
     const [showMenu, setShowMenu] = useState<boolean>(false);
@@ -116,44 +126,43 @@ const Home = () => {
     console.log("printerName?.responseData?.data?", printerName?.responseData?.data)
 
     return (
-        <View style={{flex: 1}}>
-            <AppHeader
-                showBackIcon={false}
-                title="MONAMA - ZELA"
-                //LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
-                //onLeftPress={() => setShowMenu(prev => !prev)}
-            />
-            <View style={styles.container}>
-                {renderView()}
-            </View>
+      <View style={{ flex: 1 }}>
+        <AppHeader
+          showBackIcon={false}
+          title="Queue System"
+          LeftIcon={<Feather name="menu" size={40} color={colors.white}/>}
+          onLeftPress={() => setShowMenu(prev => !prev)}
+        />
+        <View style={styles.container}>{renderView()}</View>
 
-            <AppModal
-                modalHeight="80%"
-                visible={modalVisible}
-                onClose={() => setModalVisible(false)}
-                children={
-                    <>
-                        <TicketForm
-                            printerName={printerName?.responseData?.data?.value || ""}
-                            onFish={() => setModalVisible(false)}
-                            ticketType={selectedItem}/>
-                    </>
-                }
-            />
+        <AppModal
+          modalHeight="80%"
+          visible={modalVisible}
+          onClose={() => setModalVisible(false)}
+          children={
+            <>
+              <TicketForm
+                printerName={printerName?.responseData?.data?.value || ''}
+                onFish={() => setModalVisible(false)}
+                ticketType={selectedItem}
+              />
+            </>
+          }
+        />
 
-            {/*{showMenu ? <View style={{*/}
-            {/*    height: 700,*/}
-            {/*    width: "50%",*/}
-            {/*    zIndex: 12,*/}
-            {/*    position: "absolute",*/}
-            {/*    left: 0,*/}
-            {/*    top: 80,*/}
-            {/*    backgroundColor: "white"*/}
-            {/*}}>*/}
-            {/*    <HomeMulti/>*/}
-            {/*</View> : null}*/}
-        </View>
-    )
+        {showMenu ? <View style={{
+            height: 700,
+            width: "50%",
+            zIndex: 12,
+            position: "absolute",
+            left: 0,
+            top: 80,
+            backgroundColor: "white"
+        }}>
+            <HomeMulti/>
+        </View> : null}
+      </View>
+    );
 }
 
 const styles = StyleSheet.create({
