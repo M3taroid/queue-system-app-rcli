@@ -22,6 +22,7 @@ DerivedData
 *.xcuserstate
 **/.xcode.env.local
 
+*.apk
 # Android/IntelliJ
 #
 build/
@@ -74,5 +75,4 @@ yarn-error.log
 !.yarn/sdks
 !.yarn/versions
 
-/android/app/release/*.apk
-/android/app/debug/*.apk
+
