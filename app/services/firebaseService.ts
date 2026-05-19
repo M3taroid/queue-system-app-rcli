@@ -3,13 +3,13 @@ import { initializeApp } from "firebase/app";
 import {getFirestore, collection} from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyDsIaspADLLedzFELr7ZRIQMgRqlDcgkig',
-  authDomain: 'usine-bdg-queue.firebaseapp.com',
-  projectId: 'usine-bdg-queue',
-  storageBucket: 'usine-bdg-queue.firebasestorage.app',
-  messagingSenderId: '1030712949046',
-  appId: '1:1030712949046:web:51dcd19dce9172eba75b97',
-  measurementId: 'G-5XGGZT1MML',
+  apiKey: 'AIzaSyAxYuzc9CXsylJ3Crmx3JSjwOn34X7bwmA',
+  authDomain: 'bdg-queue.firebaseapp.com',
+  projectId: 'bdg-queue',
+  storageBucket: 'bdg-queue.firebasestorage.app',
+  messagingSenderId: '713619359676',
+  appId: '1:713619359676:web:64b7ecd92d625333c38db9',
+  measurementId: 'G-R8VM8MGTRJ',
 };
 
 const app = initializeApp(firebaseConfig);
