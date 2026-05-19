@@ -23,6 +23,7 @@ DerivedData
 **/.xcode.env.local
 
 *.apk
+ ndroid/app/debug/app-debug.apk
 # Android/IntelliJ
 #
 build/
