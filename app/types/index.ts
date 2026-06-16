@@ -1,6 +1,7 @@
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 export type StackNavigationParams = {
-    Home: undefined;
+  Home: undefined;
+  Settings: undefined;
 };
 export type NavigationType = NativeStackNavigationProp<StackNavigationParams>;
 export type ItemType = {

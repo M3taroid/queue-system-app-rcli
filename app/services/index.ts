@@ -4,6 +4,7 @@ export {
     UseGetServiceDetail,
     UseGetServices,
     UseGetOpenServices,
+    UseGetOpenAppConfig
 } from "./requests/ServicesQueries"
 
 export {

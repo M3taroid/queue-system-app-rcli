@@ -1,5 +1,5 @@
 # OSX
-#
+# npx react-native-rename "Queue System Usine" -b com.usinequeuesystem.bdg
 .DS_Store
 
 # Xcode
@@ -22,6 +22,8 @@ DerivedData
 *.xcuserstate
 **/.xcode.env.local
 
+*.apk
+ ndroid/app/debug/app-debug.apk
 # Android/IntelliJ
 #
 build/
@@ -73,3 +75,5 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+

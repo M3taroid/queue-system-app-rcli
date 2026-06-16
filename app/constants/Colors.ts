@@ -2,7 +2,7 @@ const tintColorLight = '#0a7ea4';
 const tintColorDark = '#fff';
 
 const light = {
-    primary: "#1e3a8a",
+    primary: "#1a45a1",
     secondary: "#86198f",
     pageBackground: "#dddddd",
     black: "#000",

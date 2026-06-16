@@ -4,7 +4,8 @@ import {AppKeys} from '../constants';
 import {ResponseBodyType} from '../types';
 import {AppStorage} from "../utils";
 
-const REACT_APP_BASE_URL = "https://queue-api.ets-mashallah.com"
+const REACT_APP_BASE_URL = 'https://queue-api.ets-mashallah.com';
+//const REACT_APP_BASE_URL = 'https://usinequeue-api.ets-mashallah.com';
 
 let headers: any = {
     'content-type': 'application/json',

@@ -18,10 +18,11 @@ import {ticketTypesKeys} from "../../constants";
 type Props = {
     ticketType: ItemType | null
     onFish?: () => void
+    printerName: string
 }
 
 const TicketForm = (props: Props) => {
-    const {ticketType, onFish} = props;
+    const {ticketType, onFish, printerName} = props;
     const colors = Colors["light"]
     const [todayServicesTickets, setTodayServicesTickets] = useState<TicketItemType[]>([])
     const [lastTicket, setLastTicket] = useState<TicketItemType | null>(null)
@@ -71,6 +72,7 @@ const TicketForm = (props: Props) => {
 
     useEffect(() => {
         if (addResult) {
+            console.log("addResult", addResult)
             if (addResult?.responseData?.error === false) {
                 const template = AppPrinter.getTicketTemplate({
                     date: ticketData?.datetime,
@@ -83,13 +85,15 @@ const TicketForm = (props: Props) => {
                         {
                             text: "OK",
                             onPress: async () => {
-                                await AppPrinter.printOnDevice(template)
+                                await AppPrinter.printOnDevice(printerName, template)
                                 if (onFish) onFish()
                             },
                             style: "default"
                         }
                     ]
                 )
+            }else{
+                Alert.alert("Message", addResult?.message)
             }
         }
     }, [addResult]);
@@ -101,8 +105,8 @@ const TicketForm = (props: Props) => {
         setTicketData({
             number: `${tNumber}`,
             datetime: tDateTime,
-            customer_name: data.customer_name || "-",
-            customer_code: data.customer_code || "-",
+            customer_name: data?.customer_name || "-",
+            customer_code: data?.customer_code || "-",
         })
         AddFbTicket({
             number: `${tNumber}`,
@@ -111,70 +115,87 @@ const TicketForm = (props: Props) => {
             datetime: tDateTime,
             status: ticketTypesKeys.await.id,
             service: `${ticketType?.id}`,
-            customer_name: data.customer_name || "-",
-            customer_code: data.customer_code || "-",
+            customer_name: data?.customer_name || "-",
+            customer_code: data?.customer_code || "-",
             call: 0
         })
     }
     return (
-        <View style={{flex: 1, justifyContent: "space-between", alignItems: "center"}}>
-            <AppText
-                text={`Ticket-${ticketType?.title} ${lastTicket ? `(${parseInt(lastTicket?.number || "0") + 1})` : "-"}`}
-                style={{
-                    fontSize: 24,
-                    fontWeight: "bold"
-                }}
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <AppText
+          text={`Ticket - ${ticketType?.title} ${
+            lastTicket ? `(${parseInt(lastTicket?.number || '0') + 1})` : '-'
+          }`}
+          style={{
+            fontSize: 24,
+            fontWeight: 'bold',
+          }}
+        />
+
+        <Controller
+          control={control}
+          name="customer_code"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <AppInput
+              onBlur={onBlur}
+              onChangeText={onChange}
+              value={value}
+              label="Code Client"
+              keyboardType="numeric"
+              errorMessage={
+                errors['customer_code']
+                  ? errors['customer_code']?.message?.toString()
+                  : ''
+              }
             />
-            <View style={{width: "100%",}}>
-                <AppDatePicker
-                    label="Date"
-                    value={ticketDate || ''}
-                    onConfirm={date => setTicketDate(date)}
-                    placeholder={{
-                        value: 'Date',
-                        display: true,
-                        color: {true: colors.text, false: colors.text},
-                    }}
-                    containerStyle={{marginBottom: 10}}
-                />
+          )}
+        />
 
-                <Controller
-                    control={control}
-                    name="customer_code"
-                    render={({field: {onChange, onBlur, value}}) => (
-                        <AppInput
-                            onBlur={onBlur}
-                            onChangeText={onChange}
-                            value={value}
-                            label="Code Client"
-                            keyboardType="numeric"
-                            errorMessage={errors["customer_code"] ? errors["customer_code"]?.message?.toString() : ""}
-                        />
-                    )}
-                />
+        <View style={{ width: '100%' }}>
+          <AppDatePicker
+            label="Date"
+            value={ticketDate || ''}
+            onConfirm={date => setTicketDate(date)}
+            placeholder={{
+              value: 'Date',
+              display: true,
+              color: { true: colors.text, false: colors.text },
+            }}
+            containerStyle={{ marginBottom: 10 }}
+          />
 
-                <Controller
-                    control={control}
-                    name="customer_name"
-                    render={({field: {onChange, onBlur, value}}) => (
-                        <AppInput
-                            onBlur={onBlur}
-                            onChangeText={onChange}
-                            value={value}
-                            label="Nom du Payeur"
-                            errorMessage={errors["customer_name"] ? errors["customer_name"]?.message?.toString() : ""}
-                        />
-                    )}
-                />
-            </View>
-
-            <AppButton
-                title="Valider"
-                onPress={handleSubmit(onSubmit)}
-                isLoading={isAddingTicket || isAddingFbTicket}
-            />
+          <Controller
+            control={control}
+            name="customer_name"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <AppInput
+                onBlur={onBlur}
+                onChangeText={onChange}
+                value={value}
+                label="Nom du Payeur"
+                errorMessage={
+                  errors['customer_name']
+                    ? errors['customer_name']?.message?.toString()
+                    : ''
+                }
+              />
+            )}
+          />
         </View>
-    )
+
+        <AppButton
+          title="Valider"
+          onPress={handleSubmit(onSubmit)}
+          isLoading={isAddingTicket || isAddingFbTicket}
+        />
+      </View>
+    );
 }
 
 export default TicketForm;
